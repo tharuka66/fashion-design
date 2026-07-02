@@ -15,7 +15,7 @@
         <a href="{{ route('products.index') }}" class="btn" style="background: var(--primary); color: #fff; border: none;">Shop New Arrivals</a>
     </div>
     <div class="hero-image">
-        <img src="{{ asset('images/' . ($settings['hero_image'] ?? 'brand/hero.png')) }}" alt="VIVANT Hero">
+        <img src="{{ asset('images/' . ($settings['hero_image'] ?? 'brand/hero.png')) }}" alt="ket2 Hero">
     </div>
 </section>
 
@@ -45,6 +45,7 @@
         <img src="{{ asset('images/brand/texture.png') }}" alt="Craftsmanship" style="opacity: 0.8;">
     </div>
     <div class="feature-content">
+        <title>ket2 | Elegance Redefined</title>
         <div class="section-title" style="text-align: left;">
             <span style="color: var(--primary);">Limited Edition</span>
             <h2>Pure Artistry in <br> <span style="color: var(--primary);">Batik Silk</span></h2>

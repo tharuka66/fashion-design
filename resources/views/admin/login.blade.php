@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIVANT | Admin Login</title>
+    <title>ket2 | Admin Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root { --bg: #0a0a0b; --primary: #d4af37; --text: #fff; }
@@ -21,7 +21,7 @@
 </head>
 <body>
     <div class="login-card">
-        <div class="logo">VIVANT</div>
+        <div class="logo">ket2</div>
         <form action="{{ route('login') }}" method="POST">
             @csrf
             <div class="form-group">

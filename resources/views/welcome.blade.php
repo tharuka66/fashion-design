@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>VIVANT | Premium Batik Couture</title>
+        <title>ket2 | Premium Batik Couture</title>
         <meta name="description" content="Discover the art of batik through our exclusive collection of premium dresses. Unique, uncommon, and deeply rooted in tradition.">
         
         <!-- Fonts -->
@@ -19,7 +19,7 @@
     </head>
     <body>
         <nav>
-            <div class="logo">VIVANT</div>
+            <div class="logo">ket2</div>
             <ul class="nav-links">
                 <li><a href="#collections">Collections</a></li>
                 <li><a href="#heritage">Heritage</a></li>
@@ -92,7 +92,7 @@
 
         <section id="boutique" style="text-align: center; background: #0e0e10;">
             <div class="section-title">
-                <span>Experience VIVANT</span>
+                <span>Experience ket2</span>
                 <h2>Visit Our Studio</h2>
             </div>
             <p style="max-width: 700px; margin: 0 auto 3rem; color: var(--text-muted);">Step into a world of color and craftsmanship. Our boutique offers personalized tailoring and private viewings of our latest high-fashion batik creations.</p>
@@ -100,9 +100,9 @@
         </section>
 
         <footer style="padding: 4rem 10%; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
-            <div class="logo">VIVANT</div>
+            <div class="logo">ket2</div>
             <div style="color: var(--text-muted); font-size: 0.8rem;">
-                &copy; 2026 VIVANT COUTURE. ALL RIGHTS RESERVED.
+                &copy; 2026 ket2 COUTURE. ALL RIGHTS RESERVED.
             </div>
             <div class="nav-links" style="display: flex;">
                 <a href="#" style="margin-left: 1rem;">Instagram</a>

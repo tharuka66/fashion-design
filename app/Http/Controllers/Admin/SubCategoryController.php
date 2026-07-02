@@ -9,9 +9,18 @@ use Illuminate\Http\Request;
 
 class SubCategoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $subCategories = SubCategory::with('category')->get();
+        $query = SubCategory::with('category');
+
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhereHas('category', function($q) use ($request) {
+                      $q->where('name', 'like', '%' . $request->search . '%');
+                  });
+        }
+
+        $subCategories = $query->latest()->paginate(10);
         return view('admin.sub-categories.index', compact('subCategories'));
     }
 

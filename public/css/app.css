@@ -1,14 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap');
 
 :root {
-    --bg-dark: #0a0a0b;
-    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-main: #ffffff;
+    --bg-secondary: #f9f9fb;
+    --bg-card: #ffffff;
     --primary: #e63946; /* Vibrant Red */
     --primary-light: #ff4d6d;
-    --text-main: #ffffff;
-    --text-muted: rgba(255, 255, 255, 0.6);
-    --accent-indigo: #1a1a1a;
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #1a1a1b;
+    --text-muted: #666666;
+    --accent-gray: #f0f0f2;
+    --glass-border: rgba(0, 0, 0, 0.05);
     --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -19,7 +20,7 @@
 }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-main);
     color: var(--text-main);
     font-family: 'Outfit', sans-serif;
     line-height: 1.6;
@@ -52,8 +53,8 @@ nav {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    backdrop-filter: blur(10px);
-    background: rgba(10, 10, 11, 0.8);
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.85);
     border-bottom: 1px solid var(--glass-border);
 }
 
@@ -61,8 +62,12 @@ nav {
     font-size: 1.8rem;
     letter-spacing: 2px;
     text-transform: uppercase;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.logo span {
     color: var(--primary);
-    font-weight: 600;
 }
 
 .nav-links {
@@ -74,7 +79,8 @@ nav {
     text-transform: uppercase;
     font-size: 0.85rem;
     letter-spacing: 1px;
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--text-main);
 }
 
 .nav-links a:hover {
@@ -83,12 +89,13 @@ nav {
 
 /* Hero Section */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 0 10%;
+    padding: 100px 10% 0;
     position: relative;
     overflow: hidden;
+    background: var(--bg-secondary);
 }
 
 .hero-content {
@@ -110,6 +117,7 @@ nav {
     font-size: 5rem;
     line-height: 1.1;
     margin-bottom: 2rem;
+    color: var(--text-main);
     animation: fadeInUp 1s ease forwards 0.2s;
     opacity: 0;
 }
@@ -125,9 +133,9 @@ nav {
 .hero-image {
     position: absolute;
     right: 0;
-    top: 0;
+    top: 100px;
     width: 60%;
-    height: 100%;
+    height: calc(100% - 100px);
     z-index: 1;
 }
 
@@ -135,25 +143,69 @@ nav {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0));
 }
 
 .btn {
     display: inline-block;
-    padding: 1rem 2.5rem;
-    border: 1px solid var(--primary);
-    color: var(--primary);
+    padding: 1.2rem 3rem;
+    background: var(--text-main);
+    color: #fff;
     text-transform: uppercase;
     font-size: 0.8rem;
     letter-spacing: 2px;
-    position: relative;
-    overflow: hidden;
+    font-weight: 600;
     transition: var(--transition);
+    border: none;
+    cursor: pointer;
 }
 
 .btn:hover {
     background: var(--primary);
-    color: var(--bg-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(230, 57, 70, 0.2);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: #ffffff;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.05);
+}
+
+.form-control::placeholder {
+    color: #bbb;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
 }
 
 /* Section Styling */
@@ -171,11 +223,13 @@ section {
     text-transform: uppercase;
     letter-spacing: 4px;
     font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .section-title h2 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-top: 0.5rem;
+    color: var(--text-main);
 }
 
 /* Grid System */
@@ -188,23 +242,21 @@ section {
 .card {
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
-    padding: 2rem;
-    border-radius: 4px;
+    padding: 1rem;
     transition: var(--transition);
     cursor: pointer;
 }
 
 .card:hover {
     transform: translateY(-10px);
-    border-color: var(--primary);
-    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
 }
 
 .card-img {
-    height: 400px;
+    height: 450px;
     overflow: hidden;
     margin-bottom: 1.5rem;
-    background: #111;
+    background: var(--accent-gray);
 }
 
 .card-img img {
@@ -215,38 +267,18 @@ section {
 }
 
 .card:hover .card-img img {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
 .card h3 {
     margin-bottom: 0.5rem;
+    font-size: 1.2rem;
 }
 
 .card .price {
     color: var(--primary);
-    font-weight: 600;
-}
-
-/* Shop and Product Detail */
-.breadcrumb a {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    transition: var(--transition);
-}
-
-.breadcrumb a:hover {
-    color: var(--primary);
-}
-
-.action-buttons .btn {
-    padding: 1.2rem;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.action-buttons .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    font-weight: 700;
+    font-size: 1.1rem;
 }
 
 /* Feature Section */
@@ -254,18 +286,19 @@ section {
     display: flex;
     align-items: center;
     gap: 5rem;
+    background: var(--bg-secondary);
 }
 
 .feature-img {
     flex: 1;
     height: 600px;
+    box-shadow: 20px 20px 0 var(--accent-gray);
 }
 
 .feature-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 4px;
 }
 
 .feature-content {
@@ -275,6 +308,17 @@ section {
 .feature-content h2 {
     font-size: 3.5rem;
     margin-bottom: 2rem;
+}
+
+/* Utils */
+.breadcrumb a {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary);
 }
 
 /* Animations */
@@ -295,12 +339,16 @@ section {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-dark);
+    background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--primary);
+    background: #ddd;
     border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
 }
 
 /* Responsive */

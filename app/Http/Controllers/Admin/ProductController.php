@@ -10,10 +10,23 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::with('subCategory')->latest()->get();
-        return view('admin.products.index', compact('products'));
+        $query = Product::with('subCategory.category');
+
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('description', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->has('sub_category_id') && $request->sub_category_id != '') {
+            $query->where('sub_category_id', $request->sub_category_id);
+        }
+
+        $products = $query->latest()->paginate(10);
+        $subCategories = SubCategory::all();
+        
+        return view('admin.products.index', compact('products', 'subCategories'));
     }
 
     public function create()

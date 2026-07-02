@@ -14,7 +14,8 @@ class Product extends Model
         'description',
         'price',
         'image',
-        'is_featured'
+        'is_featured',
+        'is_best_selling'
     ];
 
     public function subCategory()

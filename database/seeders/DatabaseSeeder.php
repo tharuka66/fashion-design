@@ -7,48 +7,58 @@ use App\Models\Category;
 use App\Models\SubCategory;
 use App\Models\Product;
 use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Admin User
+        User::updateOrCreate(
+            ['email' => 'admin@admin.com'],
+            [
+                'name' => 'admin',
+                'password' => Hash::make('password'),
+            ]
+        );
+
         // Settings
-        Setting::create(['key' => 'whatsapp_number', 'value' => '+94771234567']);
-        Setting::create(['key' => 'site_name', 'value' => 'VIVANT']);
+        $settings = [
+            'whatsapp_number' => '+94771234567',
+            'site_name' => 'ket2',
+            'hero_title_1' => 'Modern',
+            'hero_title_2' => 'Elegance',
+            'hero_subtitle' => 'The ket2 Fashion House',
+            'hero_description' => 'Discover our latest collection of premium dresses and handcrafted batik wear.',
+            'instagram_url' => 'https://instagram.com/ket2',
+            'facebook_url' => 'https://facebook.com/ket2',
+            'tiktok_url' => 'https://tiktok.com/@ket2',
+        ];
 
-        // Main Categories
-        $batik = Category::create(['name' => 'Batik Collection']);
-        $cotton = Category::create(['name' => 'Cotton Collection']);
-        $silk = Category::create(['name' => 'Silk Collection']);
+        foreach ($settings as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+        }
 
-        // Sub Categories
+        // Categories & Products logic remains...
+        $this->seedBoutique();
+    }
+
+    private function seedBoutique()
+    {
+        $batik = Category::updateOrCreate(['name' => 'Batik Collection'], ['slug' => 'batik-collection']);
+        $cotton = Category::updateOrCreate(['name' => 'Cotton Collection'], ['slug' => 'cotton-collection']);
+        $silk = Category::updateOrCreate(['name' => 'Silk Collection'], ['slug' => 'silk-collection']);
+
         $subCategories = [
             ['category_id' => $batik->id, 'name' => 'Batik Couple Kits'],
             ['category_id' => $batik->id, 'name' => 'Batik Sarongs'],
-            ['category_id' => $batik->id, 'name' => 'Batik Shirt'],
-            ['category_id' => $batik->id, 'name' => 'Batik Tops'],
-            ['category_id' => $batik->id, 'name' => 'Batik Lungi'],
-            ['category_id' => $batik->id, 'name' => 'Batik Skirts'],
             ['category_id' => $cotton->id, 'name' => 'Cotton Frocks'],
-            ['category_id' => $cotton->id, 'name' => 'Cotton Sarees'],
             ['category_id' => $silk->id, 'name' => 'Silk Saree'],
         ];
 
         foreach ($subCategories as $sub) {
-            SubCategory::create($sub);
-        }
-
-        // Add 1 sample product per subcategory
-        $subs = SubCategory::all();
-        foreach ($subs as $sub) {
-            Product::create([
-                'sub_category_id' => $sub->id,
-                'name' => 'Premium ' . $sub->name,
-                'description' => 'A high-end ' . strtolower($sub->name) . ' handcrafted with traditional batik techniques and modern style.',
-                'price' => rand(2500, 15000) / 100,
-                'image' => 'brand/hero.png', // Default image for now
-                'is_featured' => true
-            ]);
+            SubCategory::updateOrCreate(['name' => $sub['name']], $sub);
         }
     }
 }

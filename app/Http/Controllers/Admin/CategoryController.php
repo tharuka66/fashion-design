@@ -8,9 +8,15 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Category::all();
+        $query = Category::query();
+
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $categories = $query->latest()->paginate(10);
         return view('admin.categories.index', compact('categories'));
     }
 
@@ -22,7 +28,10 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate(['name' => 'required|unique:categories']);
-        Category::create($request->all());
+        Category::create([
+            'name' => $request->name,
+            'slug' => \Illuminate\Support\Str::slug($request->name)
+        ]);
         return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
     }
 
@@ -34,7 +43,10 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $request->validate(['name' => 'required|unique:categories,name,' . $category->id]);
-        $category->update($request->all());
+        $category->update([
+            'name' => $request->name,
+            'slug' => \Illuminate\Support\Str::slug($request->name)
+        ]);
         return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
     }
 

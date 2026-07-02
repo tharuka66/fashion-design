@@ -38,7 +38,7 @@
             <div class="action-buttons" style="display: flex; flex-direction: column; gap: 1rem;">
                 <!-- WhatsApp Inquiry Button -->
                 @php
-                    $message = urlencode("Hello VIVANT, I'm interested in the " . $product->name . " from the " . $product->subCategory->name . " collection. Could you please provide more details regarding availability and sizing?");
+                    $message = urlencode("Hello ket2, I'm interested in the " . $product->name . " from the " . $product->subCategory->name . " collection. Could you please provide more details regarding availability and sizing?");
                     $whatsapp_url = "https://wa.me/{$whatsappNumber}?text={$message}";
                 @endphp
                 
@@ -47,7 +47,6 @@
                     Inquire via WhatsApp
                 </a>
                 
-                <a href="#" class="btn" style="text-align: center;">Add to Wishlist</a>
             </div>
 
             <div style="margin-top: 3rem; display: flex; gap: 2rem;">
